@@ -8,4 +8,4 @@ COPY --chown=shiny:shiny app.R /app/app.R
 USER shiny
 
 EXPOSE 3838
-CMD ["Rscript", "-e", "shiny::runApp('/app', host='0.0.0.0', port=3838)"]
+CMD ["R", "-e", "shiny::runApp('/app', host='0.0.0.0', port=as.integer(Sys.getenv('PORT', '3838')))"]
